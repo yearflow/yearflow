@@ -8,7 +8,7 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 
 test('la page, les aperçus de partage et l’application installée affichent YearFlow', () => {
   const html = read('index.html');
-  const url = 'https://colonnam.github.io/yearflow/';
+  const url = 'https://yearflow.github.io/';
   assert.ok(html.includes('rel="canonical" href="' + url + '"'));
   assert.ok(html.includes('property="og:url" content="' + url + '"'));
   const brand = html.match(/<a class="brand"[^>]*>(.*?)<\/a>/s)[1];
@@ -51,7 +51,7 @@ test('les ressources hors connexion sont servies depuis le cache sans réseau', 
   const handlers = {};
   const entries = new Map();
   const deleted = [];
-  const base = 'https://example.test/yearflow/';
+  const base = 'https://example.test/';
   const keyOf = value => new URL(typeof value === 'string' ? value : value.url, base).href;
   const cache = {
     addAll: async files => {

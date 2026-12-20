@@ -38,9 +38,9 @@ Après une première visite complète en HTTPS, le navigateur peut conserver les
 
 Après validation du rendu :
 
-1. Envoyer les fichiers sur la branche `main` du dépôt `colonnam/yearflow`.
+1. Envoyer les fichiers sur la branche `main` du dépôt `yearflow/yearflow.github.io`.
 2. Dans **Settings → Pages**, sélectionner **GitHub Actions** comme source de publication.
-3. L’action `.github/workflows/pages.yml` publie ensuite chaque mise à jour de `main`. L’adresse du site est <https://colonnam.github.io/yearflow/>.
+3. L’action `.github/workflows/pages.yml` publie ensuite chaque mise à jour de `main`. L’adresse du site est <https://yearflow.github.io/>.
 
 Aucune publication n’est nécessaire pour utiliser l’aperçu local. Le dépôt est public. La recherche de villes fonctionne hors connexion après l’installation du cache ; le bouton de géolocalisation utilise la position fournie par le navigateur sans l’envoyer à un serveur.
 
