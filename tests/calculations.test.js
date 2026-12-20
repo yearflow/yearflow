@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const c = require('../app.js');
+const c = require('../js/core.js');
 const date = x => new Date(x);
 test('pourcentages et années bissextiles',()=>{assert.equal(c.pct(7.428), '07,428');assert.equal(c.pct(100),'100,000');const b=c.bounds(date('2024-07-02T00:00:00Z'),'UTC','year');assert.equal((b.end-b.start)/864e5,366);assert.equal(c.progress(b.start,b.start,b.end),0)});
 test('mois et changement de jour',()=>{const b=c.bounds(date('2024-02-29T23:59:59Z'),'UTC','month');assert.equal((b.end-b.start)/864e5,29);assert.equal(c.bounds(date('2024-03-01T00:00:00Z'),'UTC','month').start.toISOString(),'2024-03-01T00:00:00.000Z')});
@@ -12,3 +12,4 @@ test('pleine lune et saisons dans les deux hémisphères',()=>{let m=c.moonInfo(
 test('séparateur décimal selon la langue',()=>{assert.equal(c.pct(7.428,'fr'),'07,428');assert.equal(c.pct(7.428,'en'),'07.428')});
 test('minuit supprimé par un changement d’heure',()=>{const before=new Date('2026-04-23T21:59:59Z');const after=new Date('2026-04-23T22:00:00Z');const a=c.bounds(before,'Africa/Cairo','day'),b=c.bounds(after,'Africa/Cairo','day');assert.equal(a.p.day,23);assert.equal(c.parts(a.end,'Africa/Cairo').day,24);assert.equal(b.p.day,24);assert.equal(c.parts(b.start,'Africa/Cairo').day,24);assert.equal(c.parts(new Date(+b.start-1000),'Africa/Cairo').day,23);assert.ok(b.end>b.start)});
 test('précisions configurables et zéro initial',()=>{assert.equal(c.pct(7.428,'fr',0),'07');assert.equal(c.pct(7.428,'en',1),'07.4');assert.equal(c.pct(7.428,'fr',2),'07,43')});
+test('un arrondi n’affiche pas 100 avant la fin réelle',()=>{assert.equal(c.pct(99.9998,'fr',3),'99,999');assert.equal(c.pct(100,'fr',3),'100,000');assert.equal(c.pct(99.6,'fr',0),'99')});

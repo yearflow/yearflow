@@ -23,7 +23,13 @@ test('les ressources de la page restent relatives et existent pour GitHub Pages'
   assert.equal(manifest.scope, './');
   assert.equal(manifest.start_url, './');
   for (const icon of manifest.icons) assert.ok(fs.existsSync(path.join(root, icon.src)), icon.src);
-  assert.match(read('sw.js'), /yearprogress-v12/);
+  assert.match(read('sw.js'), /yearprogress-v13/);
+  assert.match(read('sw.js'), /\.\/data\/cities\.json/);
+  const cityData = JSON.parse(read('data/cities.json'));
+  assert.ok(cityData.cities.length > 10_000);
+  assert.match(read('data/README.md'), /GeoNames/);
+  const timeZones = new Set(cityData.cities.map(city => city[5]));
+  for (const timeZone of timeZones) assert.doesNotThrow(() => new Intl.DateTimeFormat('en', { timeZone }));
 });
 
 test('les ressources hors connexion sont servies depuis le cache sans réseau', async () => {

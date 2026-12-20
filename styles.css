@@ -19,7 +19,7 @@
  .main{width:min(100%,1120px);margin:8px auto;flex:1;flex-direction:row;justify-content:center;align-items:center;gap:clamp(18px,4vw,60px);padding:4px 0}
  .hero{width:48%;flex:none}
  .progress-ring{width:min(43vh,38vw,250px);margin:0 auto}
- .progress-ring .percentage{width:auto;max-width:88%;font-size:clamp(29px,7vw,52px)}
+ .progress-ring .percentage{width:auto;max-width:92%;font-size:clamp(20px,4.7vw,34px);letter-spacing:-.1em}
  .details{width:44%;min-height:0;margin:0}
  .detail-header{margin-bottom:14px}
  .detail-layout{gap:14px}
@@ -27,7 +27,7 @@
  .week-days{margin-top:18px}
  .footer{font-size:11px}
 }
-@media (max-width:600px){.progress-ring .percentage{font-size:clamp(36px,11vw,61px)}}
+@media (max-width:600px) and (orientation:portrait){.progress-ring .percentage{font-size:clamp(36px,11vw,61px)}}
 @media (prefers-reduced-motion:reduce){.progress-ring .ring-fill{transition:none}}
 #theme-button .theme-sun,#theme-button .theme-moon,#theme-button .theme-auto{display:none}
 #immersive-button .eye-closed{display:none}
@@ -37,3 +37,55 @@ body.immersive #immersive-button .eye-closed{display:block}
 body[data-theme="light"] #theme-button .theme-sun{display:block}
 body[data-theme="dark"] #theme-button .theme-moon{display:block}
 body[data-theme="auto"] #theme-button .theme-auto{display:block}
+
+
+/* Compact screens and short windows */
+:root{--muted:#8e908b;--faint:#8e908b;--accent-label:#f2a65a}
+body.light{--muted:#696d69;--faint:#696d69;--accent-label:#74450c}
+.dialog-kicker{color:var(--accent-label)}
+select:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+dialog{max-height:calc(100dvh - 24px)}
+.dialog-card{max-height:calc(100dvh - 24px);overflow-y:auto}
+.city-attribution{margin:8px 0 0!important;font-size:10px!important;color:var(--muted)!important}
+.city-attribution a{color:inherit;text-underline-offset:2px}
+
+@media (max-height:800px) and (min-width:601px){
+ .app{padding-top:16px;padding-bottom:14px}
+ .period-nav{margin-top:12px}
+ .main{flex:1;margin:8px auto;padding:10px 0}
+ .progress-ring{width:min(33vh,280px,78vw);margin-top:8px}
+ .details{margin-top:20px;min-height:110px}
+ .detail-header{margin-bottom:12px}
+ .footer{margin-top:auto}
+}
+
+@media (max-height:800px) and (max-width:600px) and (orientation:portrait){
+ .app{min-height:100dvh;padding:14px 18px 12px}
+ .period-nav{margin-top:16px}
+ .main{flex:1;margin:auto;padding:14px 0}
+ .progress-ring{width:min(31vh,280px,78vw);margin-top:8px}
+ .progress-ring .percentage{font-size:clamp(36px,11vw,58px)}
+ .details{margin-top:16px;min-height:110px}
+ .detail-header{margin-bottom:12px}
+ .detail-layout{gap:12px}
+ .detail-name{font-size:16px}
+ .detail-sub{font-size:11px}
+}
+
+@media (orientation:landscape) and (max-height:520px){
+ .app{min-height:100dvh;padding:8px 16px}
+ .period-nav{margin-top:5px}
+ .main{margin:4px auto;gap:clamp(14px,3vw,34px)}
+ .hero,.details{width:46%}
+ .progress-ring{width:min(43vh,40vw,260px)}
+ .progress-ring .percentage{max-width:92%;font-size:clamp(20px,4.7vw,34px);letter-spacing:-.1em}
+ .details{min-height:0;margin:0}
+ .detail-header{margin-bottom:10px}
+ .detail-layout{gap:10px}
+ .detail-name{font-size:clamp(14px,2.4vw,17px)}
+ .detail-sub{font-size:11px;line-height:1.45}
+ .solar-arc{width:min(27vw,140px)}
+ .week-days{gap:5px;margin-top:12px}
+ .week-day label{margin-top:6px}
+ .footer{margin-top:auto}
+}

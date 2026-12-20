@@ -1,6 +1,8 @@
 # YearProgress
 
-Le temps qui passe, en temps réel. YearProgress est une application statique en français qui affiche la progression du jour, de la semaine, du mois et de l’année. Les informations astronomiques sont calculées sur l’appareil avec [Astronomy Engine](https://github.com/cosinekitty/astronomy) (licence MIT, incluse dans `lib/`). La ville, le thème et les autres préférences restent dans le stockage local du navigateur ; aucune coordonnée n’est envoyée par l’application.
+Le temps qui passe, en temps réel. YearProgress est une application statique bilingue qui affiche la progression du jour, de la semaine, du mois et de l’année. Les informations astronomiques sont calculées sur l’appareil avec [Astronomy Engine](https://github.com/cosinekitty/astronomy) (licence MIT, incluse dans `lib/`). La ville, le thème et les autres préférences restent dans le stockage local du navigateur ; aucune coordonnée n’est envoyée par l’application.
+
+Le code est organisé dans `js/` : calculs de calendrier, astronomie, recherche de villes, réglages, thèmes, immersion et rendu. L’interface ne nécessite pas d’outil de compilation.
 
 ## Essayer localement
 
@@ -16,7 +18,7 @@ Ouvrir ensuite <http://localhost:4173/>. Un serveur local est nécessaire pour t
 node --test tests/*.test.js
 ```
 
-La géolocalisation native utilise le fuseau horaire configuré sur l’appareil. Si celui-ci ne correspond pas à votre position physique, choisissez une ville dans la liste pour obtenir son fuseau horaire correct. La base locale comprend une sélection de villes, pas toutes les villes du monde. Les heures de lever et coucher sont des estimations astronomiques tenant compte d’une réfraction atmosphérique standard ; la météo et le relief peuvent modifier les observations réelles.
+La géolocalisation native utilise le fuseau horaire configuré sur l’appareil. Si celui-ci ne correspond pas à votre position physique, choisissez une ville dans la liste pour obtenir son fuseau horaire correct. La base locale contient 34 298 villes et capitales, avec les coordonnées et le fuseau horaire IANA. Elle provient de [GeoNames](https://www.geonames.org/) et est publiée sous [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ; les filtres appliqués sont documentés dans [`data/README.md`](data/README.md). Les heures de lever et coucher sont des estimations astronomiques tenant compte d’une réfraction atmosphérique standard ; la météo et le relief peuvent modifier les observations réelles.
 
 ## Langue
 
@@ -40,8 +42,8 @@ Après validation du rendu :
 2. Dans **Settings → Pages**, sélectionner **GitHub Actions** comme source de publication.
 3. L’action `.github/workflows/pages.yml` publie ensuite chaque mise à jour de `main`. L’adresse du site est <https://colonnam.github.io/yearprogress/>.
 
-Aucune publication n’est nécessaire pour utiliser l’aperçu local. Le dépôt est public. La recherche couvre une sélection de villes ; pour les autres emplacements, le bouton de géolocalisation utilise la position fournie par le navigateur sans l’envoyer à un serveur.
+Aucune publication n’est nécessaire pour utiliser l’aperçu local. Le dépôt est public. La recherche de villes fonctionne hors connexion après l’installation du cache ; le bouton de géolocalisation utilise la position fournie par le navigateur sans l’envoyer à un serveur.
 
 ## Futures mises à jour
 
-Modifier et tester les fichiers localement, puis créer un commit et l’envoyer sur `main` après validation. À chaque nouvelle version, changer la constante `CACHE` dans `sw.js` (par exemple `yearprogress-v2`) afin que les appareils installés remplacent l’ancien cache. Le déploiement est ensuite automatique si GitHub Pages est configuré avec GitHub Actions.
+Modifier et tester les fichiers localement, puis créer un commit et l’envoyer sur `main` après validation. À chaque nouvelle version, augmenter `CACHE` dans `sw.js` et donner de nouveaux noms aux fichiers actifs `app-vN.js` et `styles-vN.css`. Les noms versionnés évitent qu’un ancien service worker, qui ignore les paramètres d’URL, renvoie silencieusement les fichiers précédents. Le déploiement est ensuite automatique si GitHub Pages est configuré avec GitHub Actions.
