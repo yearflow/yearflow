@@ -1,0 +1,10 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const c = require('../app.js');
+const date = x => new Date(x);
+test('pourcentages et années bissextiles',()=>{assert.equal(c.pct(7.428), '07,428');assert.equal(c.pct(100),'100,000');const b=c.bounds(date('2024-07-02T00:00:00Z'),'UTC','year');assert.equal((b.end-b.start)/864e5,366);assert.equal(c.progress(b.start,b.start,b.end),0)});
+test('mois et changement de jour',()=>{const b=c.bounds(date('2024-02-29T23:59:59Z'),'UTC','month');assert.equal((b.end-b.start)/864e5,29);assert.equal(c.bounds(date('2024-03-01T00:00:00Z'),'UTC','month').start.toISOString(),'2024-03-01T00:00:00.000Z')});
+test('semaine ISO à cheval sur une année',()=>{const b=c.bounds(date('2021-01-01T12:00:00Z'),'Europe/Paris','week');assert.equal(c.isoWeek(b.p),53);assert.equal(b.start.toISOString(),'2020-12-27T23:00:00.000Z');assert.equal(c.isoWeek(c.parts(date('2021-01-04T12:00:00Z'),'Europe/Paris')),1)});
+test('changements d’heure et fuseaux',()=>{let b=c.bounds(date('2024-03-31T12:00:00Z'),'Europe/Paris','day');assert.equal((b.end-b.start)/36e5,23);b=c.bounds(date('2024-10-27T12:00:00Z'),'Europe/Paris','day');assert.equal((b.end-b.start)/36e5,25);assert.equal(c.bounds(date('2026-01-01T00:00:00Z'),'America/New_York','year').p.year,2025);assert.equal(c.bounds(date('2026-01-01T00:00:00Z'),'Asia/Tokyo','year').p.year,2026)});
+test('soleil, nuit et jour polaire',()=>{assert.equal(c.solarInfo(date('2026-06-21T12:00:00Z'),48.8566,2.3522).day,true);assert.equal(c.solarInfo(date('2026-06-21T23:00:00Z'),48.8566,2.3522).day,false);assert.equal(c.solarInfo(date('2026-06-21T12:00:00Z'),69.6492,18.9553).polar,true)});
+test('pleine lune et saisons dans les deux hémisphères',()=>{let m=c.moonInfo(date('2026-12-24T01:28:45Z'));assert.ok(m.illum>99.8);assert.equal(m.name,'Pleine lune');const n=c.seasonInfo(date('2026-06-21T12:00:00Z'),48),s=c.seasonInfo(date('2026-06-21T12:00:00Z'),-33);assert.equal(n.name,'Été');assert.equal(s.name,'Hiver');assert.ok(Math.abs(n.start-date('2026-06-21T08:24:00Z'))<5*60e3)});
