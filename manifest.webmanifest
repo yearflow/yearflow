@@ -1,1 +1,31 @@
-{"name":"YearFlow","short_name":"YearFlow","description":"Le temps qui passe, en temps réel.","start_url":"./","scope":"./","display":"standalone","background_color":"#080808","theme_color":"#080808","lang":"fr","icons":[{"src":"assets/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"assets/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"assets/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
+{
+  "name": "YearFlow",
+  "short_name": "YearFlow",
+  "description": "Le temps qui passe, en temps réel.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080808",
+  "theme_color": "#080808",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "assets/yearflow-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/yearflow-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/yearflow-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-const CACHE = 'yearflow-v17';
+const CACHE = 'yearflow-v18';
 // Versioned asset filenames bypass older workers that match cached files without query strings.
 const FILES = [
   './',
@@ -16,12 +16,13 @@ const FILES = [
   './js-v17/app-controller.js',
   './data/cities-v16.json',
   './data/aliases.json',
-  './manifest.webmanifest',
+  './manifest.webmanifest?v=18',
   './lib/astronomy.browser.min.js',
   './assets/favicon.svg',
-  './assets/icon-192.png',
-  './assets/icon-512.png',
-  './assets/apple-touch-icon.png'
+  './assets/yearflow-180.png',
+  './assets/yearflow-192.png',
+  './assets/yearflow-512.png',
+  './assets/yearflow-maskable-512.png'
 ];
 
 self.addEventListener('install', event => {

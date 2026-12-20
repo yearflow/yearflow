@@ -38,7 +38,7 @@ test('les ressources de la page restent relatives et existent pour GitHub Pages'
   assert.equal(manifest.scope, './');
   assert.equal(manifest.start_url, './');
   for (const icon of manifest.icons) assert.ok(fs.existsSync(path.join(root, icon.src)), icon.src);
-  assert.match(read('sw.js'), /yearflow-v17/);
+  assert.match(read('sw.js'), /yearflow-v18/);
   assert.match(read('sw.js'), /\.\/data\/cities-v16\.json/);
   const cityData = JSON.parse(read('data/cities-v16.json'));
   assert.ok(cityData.cities.length > 10_000);
@@ -62,7 +62,7 @@ test('les ressources hors connexion sont servies depuis le cache sans réseau', 
   };
   const caches = {
     open: async () => cache,
-    keys: async () => ['yearflow-v12', 'yearflow-v13', 'yearflow-v14', 'yearflow-v15', 'yearflow-v16', 'yearflow-v17', 'other-app'],
+    keys: async () => ['yearflow-v12', 'yearflow-v13', 'yearflow-v14', 'yearflow-v15', 'yearflow-v16', 'yearflow-v17', 'yearflow-v18', 'other-app'],
     delete: async key => { deleted.push(key); return true; },
     match: async (request, options) => {
       const url = new URL(keyOf(request));
@@ -92,7 +92,7 @@ test('les ressources hors connexion sont servies depuis le cache sans réseau', 
   let activation;
   handlers.activate({ waitUntil: promise => { activation = promise } });
   await activation;
-  assert.deepEqual(deleted.sort(), ['yearflow-v12', 'yearflow-v13', 'yearflow-v14', 'yearflow-v15', 'yearflow-v16']);
+  assert.deepEqual(deleted.sort(), ['yearflow-v12', 'yearflow-v13', 'yearflow-v14', 'yearflow-v15', 'yearflow-v16', 'yearflow-v17']);
 
   let response;
   handlers.fetch({
