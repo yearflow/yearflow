@@ -3,27 +3,27 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#080808"><meta name="description" content="Visualisez la progression du jour, de la semaine, du mois et de l’année."><meta name="color-scheme" content="dark light">
-  <meta property="og:type" content="website"><meta property="og:site_name" content="YearProgress"><meta property="og:url" content="https://colonnam.github.io/yearprogress/"><meta property="og:title" content="YearProgress — Le temps qui passe, en temps réel"><meta property="og:description" content="Visualisez la progression du jour, de la semaine, du mois et de l’année."><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="YearFlow"><meta property="og:url" content="https://colonnam.github.io/yearflow/"><meta property="og:title" content="YearFlow — Le temps qui passe, en temps réel"><meta property="og:description" content="Visualisez la progression du jour, de la semaine, du mois et de l’année."><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary">
   <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>YearProgress — Le temps qui passe, en temps réel</title>
-  <link rel="canonical" href="https://colonnam.github.io/yearprogress/"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles-v16.css">
+  <title>YearFlow — Le temps qui passe, en temps réel</title>
+  <link rel="canonical" href="https://colonnam.github.io/yearflow/"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles-v17.css">
   <script defer src="lib/astronomy.browser.min.js"></script>
-  <script defer src="js-v16/astronomy.js"></script>
-  <script defer src="js-v16/location.js"></script>
-  <script defer src="js-v16/core.js"></script>
-  <script defer src="js-v16/storage.js"></script>
-  <script defer src="js-v16/settings.js"></script>
-  <script defer src="js-v16/themes.js"></script>
-  <script defer src="js-v16/immersive.js"></script>
-  <script defer src="js-v16/rendering.js"></script>
-  <script defer src="js-v16/app-controller.js"></script>
-  <script defer src="app-v16.js"></script>
+  <script defer src="js-v17/astronomy.js"></script>
+  <script defer src="js-v17/location.js"></script>
+  <script defer src="js-v17/core.js"></script>
+  <script defer src="js-v17/storage.js"></script>
+  <script defer src="js-v17/settings.js"></script>
+  <script defer src="js-v17/themes.js"></script>
+  <script defer src="js-v17/immersive.js"></script>
+  <script defer src="js-v17/rendering.js"></script>
+  <script defer src="js-v17/app-controller.js"></script>
+  <script defer src="app-v17.js"></script>
 </head>
 <body data-period="day">
 <div class="ambient" aria-hidden="true"></div>
 <div class="app" id="app">
   <header class="topbar controls">
-    <a class="brand" href="./" aria-label="YearProgress, accueil"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5H27L5 27H27M10.5 10.5L27 27" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>year<span class="brand-light">progress</span></span></a>
+    <a class="brand" href="./" aria-label="YearFlow, accueil"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5H27L5 27H27M10.5 10.5L27 27" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Year<span class="brand-light">Flow</span></span></a>
     <div class="actions">
       <button class="icon-button" id="theme-button" aria-label="Changer de thème" title="Changer de thème"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></g><path class="theme-moon" d="M19.2 15.2A8 8 0 0 1 8.8 4.8 8.5 8.5 0 1 0 19.2 15.2Z"/><g class="theme-auto"><circle cx="7" cy="12" r="2.8"/><path d="M7 5v1.5M7 17.5V19M0.7 12h1.5m9.6 0h1.5M2.55 7.55l1.1 1.1m6.7 6.7 1.1 1.1m0-8.9-1.1 1.1m-6.7 6.7-1.1 1.1"/><path class="theme-auto-moon" d="M20.8 17.6a5.5 5.5 0 0 1-7-7.3 6 6 0 1 0 7 7.3Z"/></g></svg></button>
       <button class="icon-button" id="fullscreen-button" aria-label="Plein écran" title="Plein écran"><svg viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button>

@@ -1,8 +1,8 @@
-# YearProgress
+# YearFlow
 
-Le temps qui passe, en temps réel. YearProgress est une application statique bilingue qui affiche la progression du jour, de la semaine, du mois et de l’année. Les informations astronomiques sont calculées sur l’appareil avec [Astronomy Engine](https://github.com/cosinekitty/astronomy) (licence MIT, incluse dans `lib/`). La ville, le thème et les autres préférences restent dans le stockage local du navigateur ; aucune coordonnée n’est envoyée par l’application.
+Le temps qui passe, en temps réel. YearFlow est une application statique bilingue qui affiche la progression du jour, de la semaine, du mois et de l’année. Les informations astronomiques sont calculées sur l’appareil avec [Astronomy Engine](https://github.com/cosinekitty/astronomy) (licence MIT, incluse dans `lib/`). La ville, le thème et les autres préférences restent dans le stockage local du navigateur ; aucune coordonnée n’est envoyée par l’application.
 
-Le code est organisé dans `js-v16/` : calculs de calendrier, astronomie, recherche de villes, réglages, thèmes, immersion et rendu. L’interface ne nécessite pas d’outil de compilation.
+Le code est organisé dans `js-v17/` : calculs de calendrier, astronomie, recherche de villes, réglages, thèmes, immersion et rendu. L’interface ne nécessite pas d’outil de compilation.
 
 ## Essayer localement
 
@@ -38,9 +38,9 @@ Après une première visite complète en HTTPS, le navigateur peut conserver les
 
 Après validation du rendu :
 
-1. Envoyer les fichiers sur la branche `main` du dépôt `colonnam/yearprogress`.
+1. Envoyer les fichiers sur la branche `main` du dépôt `colonnam/yearflow`.
 2. Dans **Settings → Pages**, sélectionner **GitHub Actions** comme source de publication.
-3. L’action `.github/workflows/pages.yml` publie ensuite chaque mise à jour de `main`. L’adresse du site est <https://colonnam.github.io/yearprogress/>.
+3. L’action `.github/workflows/pages.yml` publie ensuite chaque mise à jour de `main`. L’adresse du site est <https://colonnam.github.io/yearflow/>.
 
 Aucune publication n’est nécessaire pour utiliser l’aperçu local. Le dépôt est public. La recherche de villes fonctionne hors connexion après l’installation du cache ; le bouton de géolocalisation utilise la position fournie par le navigateur sans l’envoyer à un serveur.
 

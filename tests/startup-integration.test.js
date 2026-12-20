@@ -62,13 +62,25 @@ function startWithStorage(mode, values = new Map()) {
   const navigator = { geolocation: { getCurrentPosition(success, failure) { geoRequests++; geoCallbacks.push({ success, failure }); if (mode !== 'controlled') failure({ code: 1 }); } } };
   const context = vm.createContext({ window, document, navigator, console, Intl, Date, Math, Map, WeakMap, Number, String, Array, Boolean, JSON,
     setTimeout(callback, delay) { timers.push({ callback, delay }); return timers.length; }, clearTimeout() {} });
-  for (const file of ['lib/astronomy.browser.min.js', 'js-v16/astronomy.js', 'js-v16/location.js', 'js-v16/core.js', 'js-v16/storage.js', 'js-v16/settings.js', 'js-v16/themes.js', 'js-v16/immersive.js', 'js-v16/rendering.js', 'js-v16/app-controller.js', 'app-v16.js']) {
+  for (const file of ['lib/astronomy.browser.min.js', 'js-v17/astronomy.js', 'js-v17/location.js', 'js-v17/core.js', 'js-v17/storage.js', 'js-v17/settings.js', 'js-v17/themes.js', 'js-v17/immersive.js', 'js-v17/rendering.js', 'js-v17/app-controller.js', 'app-v17.js']) {
     vm.runInContext(fs.readFileSync(path.join(__dirname, '..', file), 'utf8'), context, { filename: file });
   }
   const modal = timers.find(timer => timer.delay === 500);
   if (modal) modal.callback();
-  return { get, geoCallbacks, finishDatabase, getGeoRequests: () => geoRequests };
+  return { document, get, geoCallbacks, finishDatabase, getGeoRequests: () => geoRequests };
 }
+
+test('le titre et le lien d’accueil conservent YearFlow au changement de langue', () => {
+  const { document, get } = startWithStorage('empty');
+  assert.equal(document.title, 'YearFlow — Le temps qui passe, en temps réel');
+  assert.equal(get('.brand').attributes['aria-label'], 'YearFlow, accueil');
+  const language = get('#language-setting');
+  language.value = 'en';
+  language.listeners.change({ target: language });
+  assert.equal(document.title, 'YearFlow — Time passing, in real time');
+  assert.equal(get('.brand').attributes['aria-label'], 'YearFlow, home');
+  assert.equal(get('meta[property="og:title"]').content, document.title);
+});
 
 test('la géolocalisation est demandée uniquement au clic et son refus laisse Paris actif', () => {
   const { get, getGeoRequests } = startWithStorage('empty');
@@ -263,7 +275,7 @@ for (const query of ['', 'Paris', 'ville inexistante']) {
   });
 }
 
-test('les préférences existantes sont conservées au démarrage de la v16', () => {
+test('les préférences existantes sont conservées au passage à YearFlow', () => {
   const initial = new Map(Object.entries({
     'yp-language': JSON.stringify('en'),
     'yp-themeMode': JSON.stringify('light'),

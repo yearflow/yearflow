@@ -47,5 +47,5 @@
 
   const api = { createImmersiveController };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
-  root.YearProgressImmersive = api;
+  root.YearFlowImmersive = api;
 })(typeof window === 'undefined' ? globalThis : window);

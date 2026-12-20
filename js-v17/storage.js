@@ -35,5 +35,5 @@
 
   const api = { createStorage };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
-  root.YearProgressStorage = api;
+  root.YearFlowStorage = api;
 })(typeof window === 'undefined' ? globalThis : window);

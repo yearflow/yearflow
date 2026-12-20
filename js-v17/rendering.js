@@ -145,5 +145,5 @@
 
   const api = { createDetailsRenderer, updateCountdowns, updateProgress };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
-  root.YearProgressRendering = api;
+  root.YearFlowRendering = api;
 })(typeof window === 'undefined' ? globalThis : window);

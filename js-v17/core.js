@@ -1,10 +1,10 @@
 (function (root) {
   'use strict';
 
-  const astronomy = root.YearProgressAstronomy || (
+  const astronomy = root.YearFlowAstronomy || (
     typeof require === 'function' ? require('./astronomy.js') : null
   );
-  const locations = root.YearProgressLocation || (
+  const locations = root.YearFlowLocation || (
     typeof require === 'function' ? require('./location.js') : null
   );
   const formatters = new Map();
@@ -171,5 +171,5 @@
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
-  root.YearProgressCore = api;
+  root.YearFlowCore = api;
 })(typeof window === 'undefined' ? globalThis : window);

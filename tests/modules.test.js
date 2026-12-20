@@ -1,8 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const locations = require('../js-v16/location.js');
-const settings = require('../js-v16/settings.js');
-const themes = require('../js-v16/themes.js');
+const locations = require('../js-v17/location.js');
+const settings = require('../js-v17/settings.js');
+const themes = require('../js-v17/themes.js');
 
 test('la recherche de villes ignore les accents et suit la langue', () => {
   const cities = locations.fromRows([
@@ -60,7 +60,7 @@ test('une position absente ou corrompue revient à Paris', () => {
 });
 
 test('un stockage refusé ou corrompu ne bloque pas les préférences', () => {
-  const { createStorage } = require('../js-v16/storage.js');
+  const { createStorage } = require('../js-v17/storage.js');
   const storage = createStorage();
   const original = global.localStorage;
   try {

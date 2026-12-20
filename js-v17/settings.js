@@ -40,5 +40,5 @@
 
   const api = { readSettings, resetSettings, validCity };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
-  root.YearProgressSettings = api;
+  root.YearFlowSettings = api;
 })(typeof window === 'undefined' ? globalThis : window);

@@ -85,5 +85,5 @@
 
   const api = { moonInfo, seasonInfo, solarInfo, sunAboveHorizon };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
-  root.YearProgressAstronomy = api;
+  root.YearFlowAstronomy = api;
 })(typeof window === 'undefined' ? globalThis : window);

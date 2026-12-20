@@ -102,5 +102,5 @@
 
   const api = { bindAutoGesture, createThemeController, normalize };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
-  root.YearProgressThemes = api;
+  root.YearFlowThemes = api;
 })(typeof window === 'undefined' ? globalThis : window);

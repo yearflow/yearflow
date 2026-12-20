@@ -174,5 +174,5 @@
 
   const api = { fallbackCities: FALLBACK_CITIES, cityName, fromRows, load, normalize, search };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
-  root.YearProgressLocation = api;
+  root.YearFlowLocation = api;
 })(typeof window === 'undefined' ? globalThis : window);
