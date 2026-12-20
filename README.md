@@ -18,6 +18,10 @@ node --test tests/*.test.js
 
 La géolocalisation native utilise le fuseau horaire configuré sur l’appareil. Si celui-ci ne correspond pas à votre position physique, choisissez une ville dans la liste pour obtenir son fuseau horaire correct. La base locale comprend une sélection de villes, pas toutes les villes du monde. Les heures de lever et coucher sont des estimations astronomiques tenant compte d’une réfraction atmosphérique standard ; la météo et le relief peuvent modifier les observations réelles.
 
+## Langue
+
+Dans les paramètres, choisir **Français** ou **English**. Le choix reste enregistré sur l’appareil ; les dates, les heures et les pourcentages suivent la langue choisie.
+
 ## Installer et utiliser hors connexion
 
 Après une première visite complète en HTTPS, le navigateur peut conserver les fichiers pour les visites hors connexion. Sur iPhone, utiliser **Partager → Sur l’écran d’accueil** ; sur Android, utiliser l’option d’installation du navigateur. Les possibilités d’installation, de plein écran et de maintien de l’écran allumé dépendent du navigateur et du système.
