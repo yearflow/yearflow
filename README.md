@@ -2,7 +2,7 @@
 
 Le temps qui passe, en temps réel. YearProgress est une application statique bilingue qui affiche la progression du jour, de la semaine, du mois et de l’année. Les informations astronomiques sont calculées sur l’appareil avec [Astronomy Engine](https://github.com/cosinekitty/astronomy) (licence MIT, incluse dans `lib/`). La ville, le thème et les autres préférences restent dans le stockage local du navigateur ; aucune coordonnée n’est envoyée par l’application.
 
-Le code est organisé dans `js-v14/` : calculs de calendrier, astronomie, recherche de villes, réglages, thèmes, immersion et rendu. L’interface ne nécessite pas d’outil de compilation.
+Le code est organisé dans `js-v16/` : calculs de calendrier, astronomie, recherche de villes, réglages, thèmes, immersion et rendu. L’interface ne nécessite pas d’outil de compilation.
 
 ## Essayer localement
 

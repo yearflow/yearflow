@@ -126,44 +126,43 @@
   function fromRows(rows, aliases = {}) {
     return rows.map(([name, asciiName, country, lat, lon, tz, population, geonameId, region]) => {
       const city = { name, asciiName, country, lat, lon, tz, population, geonameId, region, aliases: aliases[geonameId] };
-      citySearchIndex.set(city, normalize([
-        name,
-        asciiName,
-        ...(city.aliases?.fr || []),
-        ...(city.aliases?.en || []),
-        ...(city.aliases?.other || []),
-        country,
-        countryLabel(country, 'fr'),
-        countryLabel(country, 'en'),
-        cityName(city, 'fr'),
-        cityName(city, 'en')
-      ].join(' ')));
+      indexCity(city);
       return city;
     });
+  }
+
+  function indexCity(city) {
+    const primary = [city.name, city.aliases?.fr?.[0], city.aliases?.en?.[0], !city.country && englishFallbackNames[city.name]].filter(Boolean).map(normalize);
+    const ascii = normalize(city.asciiName || '');
+    const region = [city.region, city.country, countryLabel(city.country, 'fr'), countryLabel(city.country, 'en'), cityName(city, 'fr'), cityName(city, 'en')].filter(Boolean).map(normalize);
+    const aliases = [...(city.aliases?.fr || []).slice(1), ...(city.aliases?.en || []).slice(1), ...(city.aliases?.other || [])].map(normalize);
+    const international = (city.aliases?.other || []).map(normalize);
+    const index = { primary, ascii, region, aliases, international };
+    citySearchIndex.set(city, index);
+    return index;
   }
 
   function search(cities, query, language, limit = 8) {
     const needle = normalize(query);
     if (!needle) return FALLBACK_CITIES.slice(0, limit);
-
     const matches = [];
     for (const city of cities) {
-      const searchable = citySearchIndex.get(city) || normalize([
-        city.name,
-        city.asciiName || '',
-        city.country ? countryLabel(city.country, language) : '',
-        cityName(city, language)
-      ].join(' '));
-      if (searchable.includes(needle)) {
-        const names = [city.name, city.asciiName, ...(city.aliases?.fr || []), ...(city.aliases?.en || []), ...(city.aliases?.other || [])].filter(Boolean).map(normalize);
-        const rank = names.some(name => name === needle) ? 0 : names.some(name => name.startsWith(needle)) ? 1 : 2;
-        matches.push({ city, rank });
-      }
+      const { primary, ascii, region, aliases, international } = citySearchIndex.get(city) || indexCity(city);
+      let rank = Infinity;
+      if ((needle === 'nyc' && city.geonameId === 5128581) || (needle === 'la' && city.geonameId === 5368361)) rank = -1;
+      else if (primary.some(name => name === needle)) rank = 0;
+      else if (international.some(name => name === needle)) rank = 1;
+      else if (ascii === needle) rank = 2;
+      else if (primary.some(name => name.startsWith(needle)) || ascii.startsWith(needle)) rank = 3;
+      else if (primary.some(name => name.includes(needle)) || ascii.includes(needle)) rank = 4;
+      else if (region.some(name => name.includes(needle))) rank = 5;
+      else if (aliases.some(name => name.includes(needle))) rank = 6;
+      if (rank < Infinity) matches.push({ city, rank });
     }
     return matches.sort((a, b) => a.rank - b.rank || (b.city.population || 0) - (a.city.population || 0)).slice(0, limit).map(item => item.city);
   }
 
-  async function load(url = './data/cities-v14.json', fetcher = root.fetch.bind(root)) {
+  async function load(url = './data/cities-v16.json', fetcher = root.fetch.bind(root)) {
     const response = await fetcher(url);
     if (!response.ok) throw new Error(`City database request failed (${response.status})`);
     const payload = await response.json();

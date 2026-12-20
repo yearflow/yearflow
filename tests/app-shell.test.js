@@ -23,9 +23,9 @@ test('les ressources de la page restent relatives et existent pour GitHub Pages'
   assert.equal(manifest.scope, './');
   assert.equal(manifest.start_url, './');
   for (const icon of manifest.icons) assert.ok(fs.existsSync(path.join(root, icon.src)), icon.src);
-  assert.match(read('sw.js'), /yearprogress-v14/);
-  assert.match(read('sw.js'), /\.\/data\/cities-v14\.json/);
-  const cityData = JSON.parse(read('data/cities-v14.json'));
+  assert.match(read('sw.js'), /yearprogress-v16/);
+  assert.match(read('sw.js'), /\.\/data\/cities-v16\.json/);
+  const cityData = JSON.parse(read('data/cities-v16.json'));
   assert.ok(cityData.cities.length > 10_000);
   assert.match(read('data/README.md'), /GeoNames/);
   const timeZones = new Set(cityData.cities.map(city => city[5]));
@@ -47,7 +47,7 @@ test('les ressources hors connexion sont servies depuis le cache sans réseau', 
   };
   const caches = {
     open: async () => cache,
-    keys: async () => ['yearprogress-v12', 'yearprogress-v13', 'yearprogress-v14', 'other-app'],
+    keys: async () => ['yearprogress-v12', 'yearprogress-v13', 'yearprogress-v14', 'yearprogress-v15', 'yearprogress-v16', 'other-app'],
     delete: async key => { deleted.push(key); return true; },
     match: async (request, options) => {
       const url = new URL(keyOf(request));
@@ -77,7 +77,7 @@ test('les ressources hors connexion sont servies depuis le cache sans réseau', 
   let activation;
   handlers.activate({ waitUntil: promise => { activation = promise } });
   await activation;
-  assert.deepEqual(deleted.sort(), ['yearprogress-v12', 'yearprogress-v13']);
+  assert.deepEqual(deleted.sort(), ['yearprogress-v12', 'yearprogress-v13', 'yearprogress-v14', 'yearprogress-v15']);
 
   let response;
   handlers.fetch({
@@ -86,7 +86,7 @@ test('les ressources hors connexion sont servies depuis le cache sans réseau', 
   });
   assert.equal((await response).file, './index.html');
 
-  for (const file of ['./data/cities-v14.json', './data/aliases.json', './js-v14/app-controller.js', './styles-v14.css']) {
+  for (const file of ['./data/cities-v16.json', './data/aliases.json', './js-v16/app-controller.js', './styles-v16.css']) {
     handlers.fetch({
       request: { method: 'GET', mode: 'cors', url: new URL(file, base).href },
       respondWith: promise => { response = promise }

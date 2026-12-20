@@ -1,8 +1,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const locations = require('../js-v14/location.js');
-const settings = require('../js-v14/settings.js');
-const themes = require('../js-v14/themes.js');
+const locations = require('../js-v16/location.js');
+const settings = require('../js-v16/settings.js');
+const themes = require('../js-v16/themes.js');
 
 test('la recherche de villes ignore les accents et suit la langue', () => {
   const cities = locations.fromRows([
@@ -34,7 +34,7 @@ test('le cycle de thème ne propose pas de mode système', () => {
 });
 
 test('les noms internationaux désignent les mêmes villes', () => {
-  const rows = require('../data/cities-v14.json').cities;
+  const rows = require('../data/cities-v16.json').cities;
   const cities = locations.fromRows(rows, require('../data/aliases.json'));
   const groups = [
     ['Londres', 'London'], ['Rome', 'Roma'], ['Munich', 'München'],
@@ -60,7 +60,7 @@ test('une position absente ou corrompue revient à Paris', () => {
 });
 
 test('un stockage refusé ou corrompu ne bloque pas les préférences', () => {
-  const { createStorage } = require('../js-v14/storage.js');
+  const { createStorage } = require('../js-v16/storage.js');
   const storage = createStorage();
   const original = global.localStorage;
   try {
@@ -70,4 +70,57 @@ test('un stockage refusé ou corrompu ne bloque pas les préférences', () => {
     global.localStorage = { getItem() { return '{corrupt'; } };
     assert.equal(storage.get('location', 'fallback'), 'fallback');
   } finally { global.localStorage = original; }
+});
+
+
+test('les résultats géographiques précèdent les surnoms secondaires', () => {
+  const cities = locations.fromRows(require('../data/cities-v16.json').cities, require('../data/aliases.json'));
+  const results = locations.search(cities, 'New York', 'fr');
+  assert.equal(locations.cityName(results[0], 'fr'), 'New York, États-Unis');
+  assert.ok(results.findIndex(city => city.name === 'Jakarta') === -1);
+});
+
+
+test('les abréviations courantes conduisent aux villes attendues', () => {
+ const cities = locations.fromRows(require('../data/cities-v16.json').cities, require('../data/aliases.json'));
+ for (const [query,id] of [['NYC',5128581],['LA',5368361],['Roma',3169070]]) {
+  assert.equal(locations.search(cities,query,'fr')[0].geonameId,id,query);
+ }
+});
+
+test('les recherches internationales donnent la ville attendue dans les deux langues', () => {
+  const cities = locations.fromRows(require('../data/cities-v16.json').cities, require('../data/aliases.json'));
+  const expected = [
+    ['NYC', 5128581], ['New York', 5128581], ['New York City', 5128581], ['LA', 5368361],
+    ['London', 2643743], ['Londres', 2643743], ['Roma', 3169070], ['Rome', 3169070],
+    ['München', 2867714], ['Beijing', 1816670], ['Tokyo', 1850147], ['Paris', 2988507],
+    ['Montreal', 6077243], ['Sao Paulo', 3448439], ['Bruxelles', 2800866], ['Brussels', 2800866]
+  ];
+  for (const language of ['fr', 'en']) {
+    for (const [query, id] of expected) {
+      assert.equal(locations.search(cities, query, language)[0]?.geonameId, id, `${query} (${language})`);
+    }
+  }
+});
+
+test('un double appui tactile active le mode automatique une seule fois', () => {
+  const handlers = {};
+  const element = { addEventListener(type, fn) { handlers[type] = fn; } };
+  let calls = 0;
+  let prevented = false;
+  const dispose = themes.bindAutoGesture(element, () => { calls++; });
+  handlers.touchend({ preventDefault() { prevented = true; } });
+  handlers.touchend({ preventDefault() { prevented = true; } });
+  handlers.click();
+  assert.equal(calls, 1);
+  assert.equal(prevented, true);
+  dispose();
+});
+
+test('la base conserve les villes et les noms alternatifs sans identifiants dupliqués', () => {
+  const rows = require('../data/cities-v16.json').cities;
+  const aliases = require('../data/aliases.json');
+  assert.equal(rows.length, 34298);
+  assert.equal(new Set(rows.map(row => row[7])).size, rows.length);
+  assert.equal(Object.values(aliases).flatMap(Object.values).flat().length, 37273);
 });

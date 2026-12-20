@@ -89,3 +89,7 @@ dialog{max-height:calc(100dvh - 24px)}
  .week-day label{margin-top:6px}
  .footer{margin-top:auto}
 }
+
+.city-results button[aria-selected="true"]{background:#353530;outline:2px solid var(--accent);outline-offset:-2px}
+
+body.light .city-results button[aria-selected="true"]{background:#e8e4da}
