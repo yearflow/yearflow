@@ -2,7 +2,7 @@
 
 Le temps qui passe, en temps réel. YearProgress est une application statique bilingue qui affiche la progression du jour, de la semaine, du mois et de l’année. Les informations astronomiques sont calculées sur l’appareil avec [Astronomy Engine](https://github.com/cosinekitty/astronomy) (licence MIT, incluse dans `lib/`). La ville, le thème et les autres préférences restent dans le stockage local du navigateur ; aucune coordonnée n’est envoyée par l’application.
 
-Le code est organisé dans `js/` : calculs de calendrier, astronomie, recherche de villes, réglages, thèmes, immersion et rendu. L’interface ne nécessite pas d’outil de compilation.
+Le code est organisé dans `js-v14/` : calculs de calendrier, astronomie, recherche de villes, réglages, thèmes, immersion et rendu. L’interface ne nécessite pas d’outil de compilation.
 
 ## Essayer localement
 
@@ -18,7 +18,7 @@ Ouvrir ensuite <http://localhost:4173/>. Un serveur local est nécessaire pour t
 node --test tests/*.test.js
 ```
 
-La géolocalisation native utilise le fuseau horaire configuré sur l’appareil. Si celui-ci ne correspond pas à votre position physique, choisissez une ville dans la liste pour obtenir son fuseau horaire correct. La base locale contient 34 298 villes et capitales, avec les coordonnées et le fuseau horaire IANA. Elle provient de [GeoNames](https://www.geonames.org/) et est publiée sous [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ; les filtres appliqués sont documentés dans [`data/README.md`](data/README.md). Les heures de lever et coucher sont des estimations astronomiques tenant compte d’une réfraction atmosphérique standard ; la météo et le relief peuvent modifier les observations réelles.
+La géolocalisation native utilise le fuseau horaire configuré sur l’appareil. Si celui-ci ne correspond pas à votre position physique, choisissez une ville dans la liste pour obtenir son fuseau horaire correct. La base locale contient 34 298 villes et capitales, avec leurs coordonnées et fuseaux horaires IANA, ainsi que 37 273 noms alternatifs. Elle provient de [GeoNames](https://www.geonames.org/) et est publiée sous [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ; les filtres appliqués sont documentés dans [`data/README.md`](data/README.md). Les heures de lever et coucher sont des estimations astronomiques tenant compte d’une réfraction atmosphérique standard ; la météo et le relief peuvent modifier les observations réelles.
 
 ## Langue
 
@@ -46,4 +46,4 @@ Aucune publication n’est nécessaire pour utiliser l’aperçu local. Le dép�
 
 ## Futures mises à jour
 
-Modifier et tester les fichiers localement, puis créer un commit et l’envoyer sur `main` après validation. À chaque nouvelle version, augmenter `CACHE` dans `sw.js` et donner de nouveaux noms aux fichiers actifs `app-vN.js` et `styles-vN.css`. Les noms versionnés évitent qu’un ancien service worker, qui ignore les paramètres d’URL, renvoie silencieusement les fichiers précédents. Le déploiement est ensuite automatique si GitHub Pages est configuré avec GitHub Actions.
+Modifier et tester les fichiers localement, puis créer un commit et l’envoyer sur `main` après validation. À chaque nouvelle version, augmenter `CACHE` dans `sw.js` et donner de nouveaux noms aux fichiers actifs `app-vN.js`, `styles-vN.css` et au répertoire `js-vN/`. Les noms versionnés évitent qu’un ancien service worker, qui ignore les paramètres d’URL, renvoie silencieusement les fichiers précédents. Le déploiement est ensuite automatique si GitHub Pages est configuré avec GitHub Actions.

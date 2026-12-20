@@ -23,9 +23,9 @@ test('les ressources de la page restent relatives et existent pour GitHub Pages'
   assert.equal(manifest.scope, './');
   assert.equal(manifest.start_url, './');
   for (const icon of manifest.icons) assert.ok(fs.existsSync(path.join(root, icon.src)), icon.src);
-  assert.match(read('sw.js'), /yearprogress-v13/);
-  assert.match(read('sw.js'), /\.\/data\/cities\.json/);
-  const cityData = JSON.parse(read('data/cities.json'));
+  assert.match(read('sw.js'), /yearprogress-v14/);
+  assert.match(read('sw.js'), /\.\/data\/cities-v14\.json/);
+  const cityData = JSON.parse(read('data/cities-v14.json'));
   assert.ok(cityData.cities.length > 10_000);
   assert.match(read('data/README.md'), /GeoNames/);
   const timeZones = new Set(cityData.cities.map(city => city[5]));
@@ -35,6 +35,7 @@ test('les ressources de la page restent relatives et existent pour GitHub Pages'
 test('les ressources hors connexion sont servies depuis le cache sans réseau', async () => {
   const handlers = {};
   const entries = new Map();
+  const deleted = [];
   const base = 'https://example.test/yearprogress/';
   const keyOf = value => new URL(typeof value === 'string' ? value : value.url, base).href;
   const cache = {
@@ -46,8 +47,8 @@ test('les ressources hors connexion sont servies depuis le cache sans réseau', 
   };
   const caches = {
     open: async () => cache,
-    keys: async () => ['yearprogress-v12'],
-    delete: async () => true,
+    keys: async () => ['yearprogress-v12', 'yearprogress-v13', 'yearprogress-v14', 'other-app'],
+    delete: async key => { deleted.push(key); return true; },
     match: async (request, options) => {
       const url = new URL(keyOf(request));
       if (options?.ignoreSearch) url.search = '';
@@ -68,10 +69,28 @@ test('les ressources hors connexion sont servies depuis le cache sans réseau', 
   handlers.install({ waitUntil: promise => { install = promise } });
   await install;
 
+  const html = read('index.html');
+  const assets = [...html.matchAll(/<(?:script|link)\b[^>]*\b(?:src|href)="([^"]+)"/g)]
+    .map(match => match[1]).filter(value => !/^(?:[a-z]+:|\/|#)/i.test(value));
+  for (const asset of assets) assert.ok(entries.has(keyOf(asset)), `${asset} doit être précaché`);
+
+  let activation;
+  handlers.activate({ waitUntil: promise => { activation = promise } });
+  await activation;
+  assert.deepEqual(deleted.sort(), ['yearprogress-v12', 'yearprogress-v13']);
+
   let response;
   handlers.fetch({
     request: { method: 'GET', mode: 'navigate', url: 'https://example.test/yearprogress/?from=offline' },
     respondWith: promise => { response = promise }
   });
   assert.equal((await response).file, './index.html');
+
+  for (const file of ['./data/cities-v14.json', './data/aliases.json', './js-v14/app-controller.js', './styles-v14.css']) {
+    handlers.fetch({
+      request: { method: 'GET', mode: 'cors', url: new URL(file, base).href },
+      respondWith: promise => { response = promise }
+    });
+    assert.equal((await response).file, file, `${file} doit être disponible hors connexion`);
+  }
 });

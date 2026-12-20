@@ -29,6 +29,7 @@
     function solar(now) {
       const location = getLocation();
       const sun = currentSolar(now);
+      if (sun.unavailable) return detailHeader(translate('Le soleil', 'The sun'), '') + `<p class="detail-sub">${translate('Les informations solaires sont momentanément indisponibles.', 'Solar information is temporarily unavailable.')}</p>`;
       if (sun.polar) {
         const event = sun.day ? translate('coucher', 'sunset') : translate('lever', 'sunrise');
         return detailHeader(translate('Le soleil', 'The sun'), '')

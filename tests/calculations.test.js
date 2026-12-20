@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const c = require('../js/core.js');
+const c = require('../js-v14/core.js');
 const date = x => new Date(x);
 test('pourcentages et années bissextiles',()=>{assert.equal(c.pct(7.428), '07,428');assert.equal(c.pct(100),'100,000');const b=c.bounds(date('2024-07-02T00:00:00Z'),'UTC','year');assert.equal((b.end-b.start)/864e5,366);assert.equal(c.progress(b.start,b.start,b.end),0)});
 test('mois et changement de jour',()=>{const b=c.bounds(date('2024-02-29T23:59:59Z'),'UTC','month');assert.equal((b.end-b.start)/864e5,29);assert.equal(c.bounds(date('2024-03-01T00:00:00Z'),'UTC','month').start.toISOString(),'2024-03-01T00:00:00.000Z')});

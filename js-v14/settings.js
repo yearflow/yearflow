@@ -12,7 +12,7 @@
 
     return {
       language: storage.get('language', 'fr') === 'en' ? 'en' : 'fr',
-      location: location && location.tz && Number.isFinite(location.lat) ? location : fallbackCity,
+      location: validCity(location) ? location : fallbackCity,
       period: ['day', 'week', 'month', 'year'].includes(storage.get('period', 'day'))
         ? storage.get('period', 'day') : 'day',
       immersive: Boolean(storage.get('immersive', false)),
@@ -25,11 +25,20 @@
     };
   }
 
+  function validCity(city) {
+    if (!city || typeof city.name !== 'string' || !city.name.trim() ||
+        !Number.isFinite(city.lat) || city.lat < -90 || city.lat > 90 ||
+        !Number.isFinite(city.lon) || city.lon < -180 || city.lon > 180 ||
+        typeof city.tz !== 'string' || !city.tz) return false;
+    try { new Intl.DateTimeFormat('en', { timeZone: city.tz }); return true; }
+    catch { return false; }
+  }
+
   function resetSettings(storage) {
     storage.reset(RESET_KEYS);
   }
 
-  const api = { readSettings, resetSettings };
+  const api = { readSettings, resetSettings, validCity };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.YearProgressSettings = api;
 })(typeof window === 'undefined' ? globalThis : window);

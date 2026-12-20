@@ -95,6 +95,8 @@
       .toLocaleLowerCase()
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[’'`\-–—]+/g, ' ')
+      .replace(/\s+/g, ' ')
       .trim();
   }
 
@@ -114,19 +116,22 @@
 
   function cityName(city, language) {
     if (city.country) {
-      const name = language === 'en' && city.asciiName ? city.asciiName : city.name;
-      return `${name}, ${countryLabel(city.country, language)}`;
+      const name = city.aliases?.[language]?.[0] || (language === 'en' ? city.asciiName : city.name) || city.name;
+      return `${name}${city.region ? ', ' + city.region : ''}, ${countryLabel(city.country, language)}`;
     }
     if (city.name === 'Position actuelle') return language === 'en' ? 'Current location' : city.name;
     return language === 'en' ? (englishFallbackNames[city.name] || city.name) : city.name;
   }
 
-  function fromRows(rows) {
-    return rows.map(([name, asciiName, country, lat, lon, tz, population, geonameId]) => {
-      const city = { name, asciiName, country, lat, lon, tz, population, geonameId };
+  function fromRows(rows, aliases = {}) {
+    return rows.map(([name, asciiName, country, lat, lon, tz, population, geonameId, region]) => {
+      const city = { name, asciiName, country, lat, lon, tz, population, geonameId, region, aliases: aliases[geonameId] };
       citySearchIndex.set(city, normalize([
         name,
         asciiName,
+        ...(city.aliases?.fr || []),
+        ...(city.aliases?.en || []),
+        ...(city.aliases?.other || []),
         country,
         countryLabel(country, 'fr'),
         countryLabel(country, 'en'),
@@ -149,18 +154,23 @@
         city.country ? countryLabel(city.country, language) : '',
         cityName(city, language)
       ].join(' '));
-      if (searchable.includes(needle)) matches.push(city);
-      if (matches.length === limit) break;
+      if (searchable.includes(needle)) {
+        const names = [city.name, city.asciiName, ...(city.aliases?.fr || []), ...(city.aliases?.en || []), ...(city.aliases?.other || [])].filter(Boolean).map(normalize);
+        const rank = names.some(name => name === needle) ? 0 : names.some(name => name.startsWith(needle)) ? 1 : 2;
+        matches.push({ city, rank });
+      }
     }
-    return matches;
+    return matches.sort((a, b) => a.rank - b.rank || (b.city.population || 0) - (a.city.population || 0)).slice(0, limit).map(item => item.city);
   }
 
-  async function load(url = './data/cities.json', fetcher = root.fetch.bind(root)) {
+  async function load(url = './data/cities-v14.json', fetcher = root.fetch.bind(root)) {
     const response = await fetcher(url);
     if (!response.ok) throw new Error(`City database request failed (${response.status})`);
     const payload = await response.json();
     if (!Array.isArray(payload.cities)) throw new Error('City database has an invalid format');
-    return fromRows(payload.cities);
+    let aliases = {};
+    try { const response = await fetcher('./data/aliases.json'); if (response.ok) aliases = await response.json(); } catch {}
+    return fromRows(payload.cities, aliases);
   }
 
   const api = { fallbackCities: FALLBACK_CITIES, cityName, fromRows, load, normalize, search };
